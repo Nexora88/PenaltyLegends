@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main, 'feat/**']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      # The repository uses SHA-256 git object IDs; checkout initializes SHA-1.
+      - name: Download source archive
+        run: |
+          curl --fail --location --retry 3 \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${SOURCE_REF}" \
+            | tar -xz --strip-components=1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm cache clean --force
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npm test
+      - run: npm run build
