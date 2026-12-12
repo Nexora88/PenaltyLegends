@@ -69,7 +69,8 @@ function nearestTeammate(state: MatchState, owner: MatchPlayer, kind: PassType):
 function releaseBall(state: MatchState, owner: MatchPlayer, target: Vec2, speed: number, lift = 0.15) {
   const aim = normalize({ x: target.x - owner.position.x, z: target.z - owner.position.z });
   state.ball.ownerId = null;
-  state.ball.position = { ...owner.position };
+  // Give the ball a small lead so the carrier cannot instantly reclaim their own pass.
+  state.ball.position = { x: owner.position.x + aim.x * 1.15, z: owner.position.z + aim.z * 1.15 };
   state.ball.height = .35;
   state.ball.verticalVelocity = lift;
   state.ball.velocity = { x: aim.x * speed, z: aim.z * speed };
@@ -114,6 +115,7 @@ export function stepMatch(state: MatchState, input: MatchInput = {}, deltaSecond
   else selected.stamina = Math.min(100, selected.stamina + dt * 2.2);
 
   const currentOwner = playerById(state, state.ball.ownerId);
+  let releasedThisStep = false;
   if (currentOwner?.team === 'home' && currentOwner.id === selected.id) {
     if (input.pass) {
       const receiver = nearestTeammate(state, selected, input.pass);
@@ -121,8 +123,10 @@ export function stepMatch(state: MatchState, input: MatchInput = {}, deltaSecond
         ? { x: receiver.position.x + receiver.velocity.x * 1.1, z: receiver.position.z + direction(selected.team) * 7 }
         : receiver.position;
       releaseBall(state, selected, target, input.pass === 'long' ? 22 : input.pass === 'through' ? 16 : 11, input.pass === 'long' ? 2.2 : .8);
+      releasedThisStep = true;
     } else if (input.shoot) {
       releaseBall(state, selected, { x: 0, z: direction(selected.team) * state.pitch.halfLength }, 25, 3.1);
+      releasedThisStep = true;
     } else {
       state.ball.position = { x: selected.position.x, z: selected.position.z + direction(selected.team) * .75 };
       state.ball.velocity = { x: selected.velocity.x * .9, z: selected.velocity.z * .9 };
@@ -159,7 +163,7 @@ export function stepMatch(state: MatchState, input: MatchInput = {}, deltaSecond
     if (distance(looseChallenger.position, state.ball.position) < 1.4) state.ball.ownerId = looseChallenger.id;
   }
 
-  if (!state.ball.ownerId) {
+  if (!state.ball.ownerId && !releasedThisStep) {
     state.ball.position.x += state.ball.velocity.x * dt;
     state.ball.position.z += state.ball.velocity.z * dt;
     state.ball.velocity.x *= Math.pow(.985, dt * 60);
