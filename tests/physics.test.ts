@@ -29,8 +29,8 @@ describe('goal and goalkeeper collision bounds', () => {
   });
 
   it('requires the ball to enter the keeper reach volume', () => {
-    expect(keeperSavesBall({ x: 0.2, y: 1.3, z: -23.9 }, { x: 0, y: 0, z: 0 })).toBe(true);
-    expect(keeperSavesBall({ x: 2.4, y: 1.3, z: -23.9 }, { x: 0, y: 0, z: 0 })).toBe(false);
+    expect(keeperSavesBall({ x: 0.2, y: 1.3, z: -23.9 }, { x: 0, y: 0, z: -23.9 })).toBe(true);
+    expect(keeperSavesBall({ x: 2.4, y: 1.3, z: -23.9 }, { x: 0, y: 0, z: -23.9 })).toBe(false);
   });
 
   it('detects out-of-play trajectories', () => {
