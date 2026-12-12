@@ -158,3 +158,40 @@ Never log secrets, authentication tokens or unnecessary personal data.
 - Initial fictional club and national-team data model.
 - Supported localization languages.
 - Performance budgets based on representative physical devices.
+
+
+## Full-team match architecture
+
+The product direction is a team-controlled 3D football simulation. Preserve the existing Three.js set-piece scene and physics as a working mode; do not replace it with an untested rewrite. Build the match engine as a separate, renderer-independent domain module and connect it to Three.js through a thin adapter.
+
+### Simulation layers
+- **Match state:** period/clock, score, restart state, possession, active phase and result.
+- **Entities:** stable player IDs, team IDs, role/position, attributes, stamina, current action and world transform.
+- **Input intent:** normalized movement vector, sprint, pass type, shoot, tackle/press and player-switch request. Input adapters translate touch, keyboard and gamepad into the same schema.
+- **Ball state:** owner/last touch, position, velocity, flight/ground state and contact events.
+- **Team AI:** formation anchors, support runs, passing-lane selection, marking, pressure, defensive shape and goalkeeper positioning.
+- **Rules:** goals, out-of-play, throw-ins, corners, goal kicks, fouls and free-kick/penalty restarts as explicit state transitions.
+- **Presentation adapter:** interpolates simulation snapshots into Three.js transforms, animation parameters, camera targets, audio and HUD events. Rendering must not decide match outcomes.
+
+### Safe scaling strategy
+- Start with a tested 3v3/5v5 prototype to validate possession, player switching, passing, shooting, teammate support and opponent pressure.
+- Keep player count, pitch dimensions and formation data configurable so the same systems can scale toward 11v11.
+- Use fixed-step simulation with bounded frame catch-up; interpolate visuals between simulation ticks.
+- Use stable IDs and deterministic tie-breaking for AI decisions. Test reproducibility within a documented tolerance; do not claim cross-browser lockstep without evidence.
+- Pool repeated meshes/effects, instance crowd/stadium elements, use LOD and adaptive render resolution. Profile on actual Android hardware before increasing active player counts or animation complexity.
+
+### Input and camera contracts
+- One normalized input contract must serve touch, keyboard and gamepad.
+- Player switching must be context-aware but never trap the user on one player; provide a manual switch action and a visible selected-player indicator.
+- Touch controls must be configurable, reachable in landscape orientation and safe from browser gestures.
+- Camera behavior is presentation-only and must not change simulation or ball outcomes.
+
+### Test gates
+- Unit tests: movement bounds, possession ownership, pass target selection, ball contact, shot resolution, player switching and match-state transitions.
+- Scenario tests: kickoff, completed pass, intercepted pass, shot/save/goal, ball out, throw-in, corner, free kick and halftime/fulltime.
+- AI tests: support-run selection, defensive marking, pressure limits and no overlapping/teleporting player corrections.
+- Integration tests: simulation snapshots render consistently in Three.js; pause/resume and tab stalls do not skip match state.
+- Device tests: touch layout and stable frame pacing on a representative Android phone plus desktop browser. Record device/browser and measured results; do not claim physical-device testing unless it happened.
+
+### Existing boundaries
+The current client-side career and ranking functions are local domain previews, not a trusted online authority. Keep career saves offline/local for the first playable career milestone. Do not add or modify Supabase, cloud accounts, online transfers or public rankings as part of the initial full-team gameplay work. Online competitive results require a separate server-authoritative design and explicit approval.
