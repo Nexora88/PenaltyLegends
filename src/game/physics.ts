@@ -54,7 +54,7 @@ export function goalLineOutcome(position: Vec3): GoalLineOutcome {
 
 /** Approximate keeper reach volume; the animated keeper must actually intersect the shot. */
 export function keeperSavesBall(ball: Vec3, keeper: Vec3): boolean {
-  const depth = Math.abs(ball.z - (-23.9 + keeper.z));
+  const depth = Math.abs(ball.z - keeper.z);
   const dx = Math.abs(ball.x - keeper.x);
   const dy = Math.abs(ball.y - (1.18 + keeper.y));
   return depth < 0.58 && dx < 0.94 && dy < 0.98;
