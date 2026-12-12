@@ -98,9 +98,6 @@ export function stepMatch(state: MatchState, input: MatchInput = {}, deltaSecond
   const dt = clamp(deltaSeconds, 0, 1 / 20);
   if (dt === 0) return state;
   state.elapsed += dt;
-  const active = playerById(state, state.activePlayerId)!;
-  const owned = playerById(state, state.ball.ownerId);
-
   if (input.switchPlayer) {
     const candidate = closestPlayer(state, 'home', state.ball.position, true);
     const alternatives = state.players.filter(p => p.team === 'home' && p.role !== 'GK' && p.id !== state.activePlayerId)
@@ -121,13 +118,13 @@ export function stepMatch(state: MatchState, input: MatchInput = {}, deltaSecond
     if (input.pass) {
       const receiver = nearestTeammate(state, selected, input.pass);
       const target = input.pass === 'through'
-        ? { x: receiver.position.x + receiver.velocity.x * 1.1, z: receiver.position.z - direction(selected.team) * 7 }
+        ? { x: receiver.position.x + receiver.velocity.x * 1.1, z: receiver.position.z + direction(selected.team) * 7 }
         : receiver.position;
       releaseBall(state, selected, target, input.pass === 'long' ? 22 : input.pass === 'through' ? 16 : 11, input.pass === 'long' ? 2.2 : .8);
     } else if (input.shoot) {
-      releaseBall(state, selected, { x: 0, z: -direction(selected.team) * state.pitch.halfLength }, 25, 3.1);
+      releaseBall(state, selected, { x: 0, z: direction(selected.team) * state.pitch.halfLength }, 25, 3.1);
     } else {
-      state.ball.position = { x: selected.position.x, z: selected.position.z - direction(selected.team) * .75 };
+      state.ball.position = { x: selected.position.x, z: selected.position.z + direction(selected.team) * .75 };
       state.ball.velocity = { x: selected.velocity.x * .9, z: selected.velocity.z * .9 };
       state.ball.height = .25;
     }
