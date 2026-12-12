@@ -24,7 +24,7 @@ export class TeamMatchScene {
   private resizeObserver:ResizeObserver;
   private keyDown=(event:KeyboardEvent)=>this.onKeyDown(event);
   private keyUp=(event:KeyboardEvent)=>this.onKeyUp(event);
-  private resize=()=>this.resize();
+  private resizeHandler=()=>this.resize();
   private joystickPointer:number|null=null;
 
   constructor(host:HTMLElement){
@@ -61,11 +61,11 @@ export class TeamMatchScene {
     this.buildPlayers();
     this.buildBall();
     this.bindControls();
-    this.resizeObserver=new ResizeObserver(this.resize);
+    this.resizeObserver=new ResizeObserver(this.resizeHandler);
     this.resizeObserver.observe(host);
     window.addEventListener('keydown',this.keyDown);
     window.addEventListener('keyup',this.keyUp);
-    window.addEventListener('resize',this.resize);
+    window.addEventListener('resize',this.resizeHandler);
     this.resize();
     this.animate();
   }
@@ -178,7 +178,7 @@ export class TeamMatchScene {
   };
   dispose(){
     cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();
-    window.removeEventListener('keydown',this.keyDown);window.removeEventListener('keyup',this.keyUp);window.removeEventListener('resize',this.resize);
+    window.removeEventListener('keydown',this.keyDown);window.removeEventListener('keyup',this.keyUp);window.removeEventListener('resize',this.resizeHandler);
     this.renderer.dispose();this.renderer.domElement.remove();this.overlay.remove();
     this.world.traverse(object=>{if(object instanceof THREE.Mesh){object.geometry.dispose();const material=object.material;if(Array.isArray(material))material.forEach(m=>m.dispose());else material.dispose();}});
   }
