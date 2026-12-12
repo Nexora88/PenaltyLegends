@@ -37,7 +37,7 @@ export function createMatch(teamSize:3|5=3):MatchState {
     rows.forEach((x,i)=>{
       const y=team==='home'?13:-13;
       players.push({id:`${team}-${i+1}`,team,role:i===0?'goalkeeper':i===1?'midfielder':'forward',
-        position:{x:x*(team==='home'?1:-1),y:y+(i===0?(team==='home'?10:-10):0)},velocity:{x:0,y:0},
+        position:{x:i===0?0:x*(team==='home'?1:-1),y:y+(i===0?(team==='home'?10:-10):0)},velocity:{x:0,y:0},
         stamina:100,control:i===0?55:68,pace:i===0?58:70,active:false});
     });
   }
@@ -59,7 +59,7 @@ function choosePassTarget(state:MatchState,owner:MatchPlayer,type:PassType):Matc
       const forward=(p.position.y-owner.position.y)*direction;
       const lateral=Math.abs(p.position.x-owner.position.x);
       const distanceTo=distance(p.position,owner.position);
-      const forwardBonus=type==='backward'?0:forward*(type==='through'?1.9:type==='long'?0.9:1.15);
+      const forwardBonus=forward*(type==='through'?1.9:type==='long'?0.9:1.15);
       return forwardBonus-lateral*.42-distanceTo*(type==='long'?.12:.28);
     };
     return score(b)-score(a);
@@ -147,7 +147,7 @@ export function stepMatch(previous:MatchState,action:MatchAction={},deltaSeconds
   }
   // Goalkeeper tracks the ball laterally and claims slow balls in the goal area.
   for(const keeper of state.players.filter(p=>p.role==='goalkeeper')){
-    const goalY=teamDirection(keeper.team)*27;
+    const goalY=-teamDirection(keeper.team)*27;
     if(Math.abs(state.ball.position.y-goalY)<9){
       keeper.position.x+=clamp(state.ball.position.x-keeper.position.x,-1,1)*dt*3.2;
       keeper.position.x=clamp(keeper.position.x,-3.2,3.2);
