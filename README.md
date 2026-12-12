@@ -7,9 +7,11 @@ PenaltyLegends is a mobile-first 3D football set-piece game built with TypeScrip
 ## Current playable foundation
 
 - Real-time 3D pitch, goal frame/net, goalkeeper, ball and stadium lighting.
+- Four original fictional clubs with distinct color identities and procedurally generated supporter sections; crowd motion reacts to shots.
 - Touch/mouse drag to shape a shot; keyboard-accessible sliders for power and curve.
 - Placed, driven, curled and chipped shot profiles with wind influence.
-- Training, penalty, free-kick and corner practice entry points.
+- Separate domain rule definitions for training, penalties, free kicks and corner deliveries.
+- Structured drill catalogue and XP-gated skill-tree foundations.
 - Clear/rain/snow visual weather and day/night lighting.
 - Local device statistics and a basic local career progression panel.
 - Turkish, English, German and Spanish UI foundations.
@@ -27,7 +29,7 @@ npm run build
 
 ## Important implementation boundaries
 
-The current foundation is offline/local. It does **not** yet provide authenticated cloud accounts, real transfers, licensed clubs/national teams, live events, server-validated global rankings, or a complete animation/audio production layer. These must be implemented and tested before being advertised as live features. Do not seed fake leaderboard entries or trust client-submitted scores.
+The current foundation is offline/local. Club selection, supporter visuals, drill definitions and skill unlocks are local prototypes; they are not connected to a server or shared career database. It does **not** yet provide authenticated cloud accounts, real transfers, licensed clubs/national teams, live events, server-validated global rankings, or a complete animation/audio production layer. These must be implemented and tested before being advertised as live features. Do not seed fake leaderboard entries or trust client-submitted scores.
 
 ## Project documentation
 
