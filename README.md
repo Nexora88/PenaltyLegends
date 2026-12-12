@@ -27,6 +27,12 @@ npm test
 npm run build
 ```
 
+## GitHub Pages
+
+The Vite build is configured for the repository Pages path and the deployment workflow runs on pushes to `main`. Before the first deployment, a repository administrator must enable Pages once in **Settings → Pages → Build and deployment → Source: GitHub Actions**. After that, successful pushes to `main` deploy to:
+
+https://nexora88.github.io/PenaltyLegends/
+
 ## Important implementation boundaries
 
 The current foundation is offline/local. Club selection, supporter visuals, drill definitions and skill unlocks are local prototypes; they are not connected to a server or shared career database. It does **not** yet provide authenticated cloud accounts, real transfers, licensed clubs/national teams, live events, server-validated global rankings, or a complete animation/audio production layer. These must be implemented and tested before being advertised as live features. Do not seed fake leaderboard entries or trust client-submitted scores.
