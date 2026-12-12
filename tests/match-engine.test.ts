@@ -12,9 +12,12 @@ describe('team match simulation', () => {
 
   it('moves the selected player and keeps them inside pitch bounds', () => {
     const match = createMatch();
-    stepMatch(match, { moveX: 1, moveZ: -1, sprint: true }, .5);
+    const initialX = match.players.find(p => p.id === match.activePlayerId)!.position.x;
+    for (let frame = 0; frame < 20; frame += 1) {
+      stepMatch(match, { moveX: 1, moveZ: -1, sprint: true }, 1 / 60);
+    }
     const player = match.players.find(p => p.id === match.activePlayerId)!;
-    expect(player.position.x).toBeGreaterThan(0);
+    expect(player.position.x).toBeGreaterThan(initialX);
     expect(player.position.x).toBeLessThanOrEqual(match.pitch.halfWidth - 1);
     expect(player.stamina).toBeLessThan(100);
   });
