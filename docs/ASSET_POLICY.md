@@ -63,3 +63,14 @@ Audio files need individual licence checks and attribution where required. Fonts
 - [ ] File optimized and tested on target devices.
 - [ ] Asset register updated.
 - [ ] Required notices included in the release.
+
+## Evaluated animation candidates (not yet bundled)
+
+The following Quaternius packs were checked against their publisher pages on 2026-12-12. They are candidates for a future character/animation integration, not evidence that production animation is already implemented.
+
+| Pack | Publisher-stated licence and formats | Planned use / limitation |
+| --- | --- | --- |
+| [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) | CC0; FBX, GLB and Blend; 120+ humanoid clips with retargeting | Candidate for locomotion and general player motion. It is not a football-specific motion-capture set; goalkeeper saves, kick technique and ball contact still need suitable authored clips and retarget validation. |
+| [Ultimate Animated Character Pack](https://quaternius.com/packs/ultimatedanimatedcharacter) | CC0; FBX, OBJ and Blend; 50+ animated characters | Candidate character source. It does not provide a GLB export on the publisher page; conversion and rig compatibility must be checked before use. |
+
+Before bundling either pack, add the exact downloaded files, licence text, source URL, download date, conversion steps and checksums to the asset register. No third-party model from these packs is included in this change.
