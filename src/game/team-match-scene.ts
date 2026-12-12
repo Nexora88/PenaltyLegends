@@ -21,7 +21,6 @@ export class TeamMatchScene {
   private sprint=false;
   private pending:Partial<MatchAction>={};
   private goalTimer=0;
-  private actionUntil=0;
   private resizeObserver:ResizeObserver;
   private keyDown=(event:KeyboardEvent)=>this.onKeyDown(event);
   private keyUp=(event:KeyboardEvent)=>this.onKeyUp(event);
@@ -144,7 +143,7 @@ export class TeamMatchScene {
     const action:MatchAction={move:movement,sprint:this.sprint,...this.pending};
     this.pending={};
     this.state=stepMatch(this.state,action,dt);
-    if(this.state.phase==='goal'&&this.goalTimer===0){this.goalTimer=2.1;this.actionUntil=performance.now()+2100;this.overlay.querySelector('#matchGoalBanner')!.textContent='GOOOL!';}
+    if(this.state.phase==='goal'&&this.goalTimer===0){this.goalTimer=2.1;this.overlay.querySelector('#matchGoalBanner')!.textContent='GOOOL!';}
     if(this.goalTimer>0){this.goalTimer-=dt;if(this.goalTimer<=0){const score={...this.state.score},clock=this.state.clock;this.state=createMatch(3);this.state.score=score;this.state.clock=clock;this.goalTimer=0;this.overlay.querySelector('#matchGoalBanner')!.textContent='';}}
   }
   private updateVisuals(time:number){
