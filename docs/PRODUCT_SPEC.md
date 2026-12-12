@@ -214,3 +214,33 @@ A mode is complete only when:
 - accessibility and localization are complete;
 - performance targets are met on the agreed device matrix;
 - no unvalidated score or reward can enter competitive systems.
+
+
+## 11. Product direction: full-team football
+
+The long-term primary experience is a complete, original 3D association-football game in which the user controls the **team**, not one permanently selected player. The set-piece challenges remain available as standalone training/challenge modes and become contextual situations inside a full match.
+
+### Team-control principles
+- The user controls the player currently selected by the tactical context and can switch to another eligible teammate at any time.
+- With possession: move, sprint, protect/control the ball, short pass, through pass, long pass, cross and shoot.
+- Without possession: switch defender, press, contain, tackle/intercept and call teammates to support where the control scheme allows.
+- Teammates make off-ball runs, create passing lanes, track opponents, maintain formation and react to transitions.
+- The goalkeeper is AI-controlled by default; later optional manual goalkeeper control must be clearly separated from standard outfield controls.
+- Controls must be configurable for touch, keyboard and gamepad. Mobile controls need large, separated movement and action zones, with no hover-only actions.
+
+### Match scope and rollout
+1. Build a deterministic, renderer-independent match simulation model: teams, player roles, ball possession, movement intent, passing, shooting, player switching and match state.
+2. Deliver a small-sided 3D match vertical slice first (3v3/5v5), with both teams active and basic teammate/opponent AI. This is a development milestone, not the final product promise.
+3. Add full-pitch rules and scale the validated architecture toward 11v11. Do not fake 11 players by duplicating static models or presenting inactive teammates as intelligent AI.
+4. Integrate penalties, free kicks, corners, throw-ins and goal restarts as match-state transitions using the same ball, player, camera and rules systems.
+5. Add fouls, offside and other laws only when they are represented and tested consistently; clearly label any rule not yet supported.
+6. Add tactics, formations, substitutions, squad selection and multi-season career after the core match loop is reliable.
+
+### Match presentation and 3D quality
+- Use a broadcast-style camera with smooth follow, tactical zoom and user-adjustable camera options.
+- Give every active player a coherent rig, locomotion state and ball-contact timing. Passing, receiving, turning, sprinting, tackling, shooting and celebrations must be distinct actions rather than one generic movement loop.
+- Build depth through a detailed pitch, layered stadium stands, lighting, crowd variation, atmosphere, shadows and original club identity. Visual quality must be balanced against stable frame time on Android.
+- Use original fictional clubs, kits, player identities and stadium branding unless appropriate licences are secured. Do not copy FIFA/PES assets, UI, proprietary animations, logos or player likenesses.
+
+### Completion criteria
+A full-team milestone is accepted only when a user can complete a match loop, switch players, pass and receive, shoot and score, defend with AI support, restart play correctly, and see a valid final result. Automated simulation tests, responsive input checks and actual Android/desktop playtests are required before calling it complete.
